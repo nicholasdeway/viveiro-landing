@@ -7,9 +7,7 @@ import { PlantCategory, PlantEnvironment } from '../types';
 type ViewMode = 'grid' | 'list';
 
 const Catalog: React.FC = () => {
-  const [viewMode, setViewMode] = useState<ViewMode>(() => 
-    typeof window !== 'undefined' && window.innerWidth < 768 ? 'list' : 'grid'
-  );
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<PlantCategory | 'Todos'>('Todos');
   const [activeEnv, setActiveEnv] = useState<PlantEnvironment | 'Todos'>('Todos');
