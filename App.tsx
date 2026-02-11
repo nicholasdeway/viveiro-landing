@@ -58,7 +58,7 @@ const App: React.FC = () => {
       <main>
         {currentView === 'landing' ? (
           <>
-            <Hero />
+            <Hero onNavigate={handleNavigation} />
             
             <section id="storytelling" className="bg-white">
               {STORYTELLING_PANELS.map((panel, index) => (

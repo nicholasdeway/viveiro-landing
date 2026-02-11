@@ -10,7 +10,11 @@ const heroImages = [
   "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=1920"
 ];
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onNavigate: (view: 'landing' | 'catalog') => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const [currentImage, setCurrentImage] = useState(0);
 
   useEffect(() => {
@@ -62,10 +66,7 @@ const Hero: React.FC = () => {
             </span>
           </a>
           <button 
-            onClick={() => {
-              const el = document.getElementById('categorias');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('catalog')}
             className="w-full sm:w-auto px-10 py-5 bg-transparent border border-white/50 text-white font-semibold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm"
           >
             Ver Catálogo
